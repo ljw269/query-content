@@ -132,7 +132,7 @@ export function MentionField({ value, onValueChange, target, as: Field = Textare
   }, [query, paperId, artifactId, messageId, shareId]);
 
   const options: Option[] = query === null ? [] : [
-    ...(assistant && assistant.startsWith(query.toLowerCase()) ? [{ insert: assistant, email: null, label: `@${assistant}`, detail: `Ask ${assistant} to act on this thread` }] : []),
+    ...(assistant && assistant.toLowerCase().startsWith(query.toLowerCase()) ? [{ insert: assistant, email: null, label: `@${assistant}`, detail: `Ask ${assistant} to act on this thread` }] : []),
     ...(results?.query === query
       ? results.people.map((p) => {
           const name = p.name ? mentionLabel(p.name) : '';

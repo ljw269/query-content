@@ -68,7 +68,7 @@ afterEach(() => {
 describe('ChatPanel accuracy disclaimer', () => {
   it.each([true, false])('shows the exact footer text with canEdit=%s', (canEdit) => {
     renderPanel({ canEdit, canDownload: false });
-    expect(screen.getByText('query can make mistakes.').tagName).toBe('FOOTER');
+    expect(screen.getByText('Query can make mistakes.').tagName).toBe('FOOTER');
   });
 });
 

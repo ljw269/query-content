@@ -49,7 +49,7 @@ export async function executeSaveChatAsPaper(input: unknown, ctx: PaperToolCtx) 
     view_access: made.paper.viewAccess,
     blocks_added: made.blocks,
     refreshable: made.refreshable,
-    ...(made.draftRunId && { drafting: 'query is writing the text in the paper now, as suggestions; the user can watch it there.' }),
+    ...(made.draftRunId && { drafting: 'Query is writing the text in the paper now, as suggestions; the user can watch it there.' }),
     ...(made.snapshotOnly.length && { snapshot_only: made.snapshotOnly }),
     ...(made.warnings.length && { warnings: made.warnings }),
   };

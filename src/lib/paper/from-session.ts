@@ -384,7 +384,7 @@ export async function createPaperFromSession(input: PaperFromSessionInput): Prom
   const textLength = items.reduce((n, item) => n + ('markdown' in item ? item.markdown.length : 0), 0);
   if (textLength > MAX_SESSION_PAPER_TEXT) return { ok: false, reason: 'too_long', error: TOO_LONG };
   if (!items.length && !(drafting && text.some(hasText))) return { ok: false, reason: 'empty', error: NOTHING };
-  if (refusal) warnings.push(`query couldn't draft it (${refusal}), so the paper has the conversation's questions and replies as they were.`);
+  if (refusal) warnings.push(`Query couldn't draft it (${refusal}), so the paper has the conversation's questions and replies as they were.`);
 
   const [session] = await db.select({ title: sessions.title, forkedFrom: sessions.forkedFrom }).from(sessions).where(and(eq(sessions.id, sessionId), eq(sessions.orgId, orgId)));
   // A forked drill-down's seed chart is a copy too, but it went in above.
@@ -435,7 +435,7 @@ export async function createPaperFromSession(input: PaperFromSessionInput): Prom
       history: said.map((r) => ({ role: r.role === 'user' ? 'user' : 'assistant', content: r.content })),
       draft: true,
     });
-    if ('error' in started) warnings.push(`query couldn't start drafting it: ${started.error} Ask query in the paper's chat to draft it.`);
+    if ('error' in started) warnings.push(`Query couldn't start drafting it: ${started.error} Ask Query in the paper's chat to draft it.`);
     else draftRunId = started.runId;
   }
   return {

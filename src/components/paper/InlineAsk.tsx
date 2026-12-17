@@ -151,9 +151,9 @@ export function InlineAsk({ editor, container, target, agentBusy, runId, error =
               ref={input}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={target.selection ? 'Ask query to edit or check the selection…' : 'Ask query to write, chart or analyse…'}
+              placeholder={target.selection ? 'Ask Query to edit or check the selection…' : 'Ask Query to write, chart or analyse…'}
               className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
-              aria-label="Ask query"
+              aria-label="Ask Query"
             />
             <button type="submit" disabled={!text.trim()} className="flex h-7 w-7 items-center justify-center rounded-full bg-violet-600 text-white disabled:opacity-40" aria-label="Send">
               <ArrowUp className="h-4 w-4" />
@@ -172,12 +172,12 @@ export function InlineAsk({ editor, container, target, agentBusy, runId, error =
           {phase === 'done' ? <Sparkles className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" /> : <Loader2 className="h-4 w-4 shrink-0 animate-spin text-violet-600 dark:text-violet-300" />}
           <span className={cn('min-w-0 flex-1 truncate', phase === 'done' && !addedIds.length && refusal && 'text-destructive')} title={phase === 'done' && !addedIds.length && refusal ? refusal : undefined}>
             {phase !== 'done'
-              ? `query is writing…${addedIds.length ? ` ${addedIds.length} suggestion${addedIds.length === 1 ? '' : 's'} so far` : ''}`
+              ? `Query is writing…${addedIds.length ? ` ${addedIds.length} suggestion${addedIds.length === 1 ? '' : 's'} so far` : ''}`
               : addedIds.length
-                ? `query suggested ${addedIds.length} change${addedIds.length === 1 ? '' : 's'}`
+                ? `Query suggested ${addedIds.length} change${addedIds.length === 1 ? '' : 's'}`
                 : refusal
-                  ? `query couldn't do it: ${refusal}`
-                  : 'query answered in the chat'}
+                  ? `Query couldn't do it: ${refusal}`
+                  : 'Query answered in the chat'}
           </span>
           <button type="button" onClick={onOpenChat} className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground">
             <MessageSquare className="h-3.5 w-3.5" /> Chat
@@ -192,7 +192,7 @@ export function InlineAsk({ editor, container, target, agentBusy, runId, error =
               </button>
             </>
           ) : (
-            <button type="button" onClick={onClose} className={cn('rounded-md p-1 text-muted-foreground hover:bg-accent', phase !== 'done' && 'opacity-60')} aria-label={phase === 'done' ? 'Close' : 'Hide (query keeps writing)'} title={phase === 'done' ? 'Close' : 'Hide (query keeps writing)'}>
+            <button type="button" onClick={onClose} className={cn('rounded-md p-1 text-muted-foreground hover:bg-accent', phase !== 'done' && 'opacity-60')} aria-label={phase === 'done' ? 'Close' : 'Hide (Query keeps writing)'} title={phase === 'done' ? 'Close' : 'Hide (Query keeps writing)'}>
               <X className="h-3.5 w-3.5" />
             </button>
           )}

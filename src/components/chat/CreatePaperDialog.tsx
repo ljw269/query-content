@@ -74,7 +74,7 @@ export function CreatePaperDialog({ sessionId, onClose }: { sessionId: string; o
         ...(data.snapshotOnly?.length ? [`${data.snapshotOnly.length === 1 ? 'A chart' : 'Some charts'} went in as a snapshot and can't be refreshed.`] : []),
         ...(Array.isArray(data.warnings) ? data.warnings.slice(0, 2) : []),
       ];
-      toast.success(data.draftRunId ? 'Paper created: query is drafting it' : 'Paper created', { description: notes.length ? notes.join(' ') : undefined });
+      toast.success(data.draftRunId ? 'Paper created: Query is drafting it' : 'Paper created', { description: notes.length ? notes.join(' ') : undefined });
       // Open on the paper's chat, where the draft is being written.
       // Stays busy while the page navigates: a second click would make a second paper.
       router.push(data.draftRunId ? `${data.url}?drafting=1` : data.url);
@@ -90,7 +90,7 @@ export function CreatePaperDialog({ sessionId, onClose }: { sessionId: string; o
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Turn this conversation into a paper</DialogTitle>
-          <DialogDescription>query drafts a short paper from it: a TL;DR, the main findings beside their charts, and the details tucked away. Its draft lands as suggestions you keep or change.</DialogDescription>
+          <DialogDescription>Query drafts a short paper from it: a TL;DR, the main findings beside their charts, and the details tucked away. Its draft lands as suggestions you keep or change.</DialogDescription>
         </DialogHeader>
 
         {turns === null ? (

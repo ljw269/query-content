@@ -132,7 +132,7 @@ describe('Home', () => {
     chat.messages = [];
     nav.pathname = '/';
     render(<Home />);
-    expect(screen.getByRole('contentinfo').textContent?.trim()).toBe('query can make mistakes.');
+    expect(screen.getByRole('contentinfo').textContent?.trim()).toBe('Query can make mistakes.');
   });
 
   it('lets the chat panel update members after an invite', () => {

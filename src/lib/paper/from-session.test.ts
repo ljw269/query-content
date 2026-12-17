@@ -630,7 +630,7 @@ describe('createPaperFromSession', () => {
     it('keeps the paper and says so when the draft run fails to start', async () => {
       h.startRun.mockResolvedValue({ error: 'Too many runs.' });
       const made = await createPaperFromSession({ ...input, draft });
-      expect(made).toMatchObject({ ok: true, warnings: [expect.stringMatching(/couldn't start drafting it: Too many runs\. Ask query/)] });
+      expect(made).toMatchObject({ ok: true, warnings: [expect.stringMatching(/couldn't start drafting it: Too many runs\. Ask Query/)] });
       expect(made).not.toHaveProperty('draftRunId');
     });
 

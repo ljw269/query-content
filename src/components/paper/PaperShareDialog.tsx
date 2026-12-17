@@ -52,7 +52,7 @@ export function PaperShareDialog({ paper, open, onOpenChange, onChanged }: Props
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Share “{paper.title}”</DialogTitle>
-            <DialogDescription>People who can edit can also ask query to work on it.</DialogDescription>
+            <DialogDescription>People who can edit can also ask Query to work on it.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">

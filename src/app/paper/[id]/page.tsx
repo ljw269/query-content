@@ -390,7 +390,7 @@ export default function PaperPage() {
                     canComment={canComment}
                     onEditor={onEditor}
                     onAskQuery={(selection) => {
-                      if (!paper.can_run) return void toast.error('Only editors can ask query');
+                      if (!paper.can_run) return void toast.error('Only editors can ask Query');
                       setPanel('chat');
                       if (selection) setChatDraft({ text: `About this passage in the paper:\n\n> ${selection.replace(/\n/g, '\n> ')}\n\n`, nonce: Date.now() });
                     }}
