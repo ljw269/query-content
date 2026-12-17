@@ -839,7 +839,7 @@ const SlackIntegrationSchema = z
       .regex(/^[CG][A-Z0-9]{8,30}$/, 'A Slack channel ID: "C" or "G", then at least 8 capital letters and digits')
       .optional()
       .describe(
-        'The channel "Ask Data Team" under a chat answer posts to: its channel ID ("C…", at the bottom of the channel\'s details in Slack), not its name. Set with dataTeamChannelName. Unset = no button. Anyone in the org can post there through it, in the channel or not; invite the app to a private channel. The post links to the conversation, which opens only for people who can view it (see org.settings.sessionsDefaultVisibility).',
+        'The channel "Ask data team" under a chat answer posts to: its channel ID ("C…", at the bottom of the channel\'s details in Slack), not its name. Set with dataTeamChannelName. Unset = no button. Anyone in the org can post there through it, in the channel or not; invite the app to a private channel. The post links to the conversation, which opens only for people who can view it (see org.settings.sessionsDefaultVisibility).',
       ),
     dataTeamChannelName: z
       .string()

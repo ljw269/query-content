@@ -238,7 +238,7 @@ function Builder() {
         ))}
       </div>
       <Link href="/workflows">
-        <Button variant="ghost" size="sm">My Apps</Button>
+        <Button variant="ghost" size="sm">My apps</Button>
       </Link>
     </div>
   );

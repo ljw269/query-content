@@ -76,7 +76,7 @@ export function ChatModeIndicator({ sessionId, firstUserMessage, onStopGeneratio
     <div className="flex items-center gap-2 px-4 py-1.5 border-b flex-shrink-0">
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <MessageSquare className="h-3 w-3" />
-        <span>Chat Mode</span>
+        <span>Chat mode</span>
       </div>
       {firstUserMessage && (
         <button
@@ -85,7 +85,7 @@ export function ChatModeIndicator({ sessionId, firstUserMessage, onStopGeneratio
           className="flex items-center gap-1 text-xs text-primary-text hover:underline disabled:opacity-50"
         >
           <ArrowRightLeft className="h-3 w-3" />
-          Switch to Dashboard
+          Switch to dashboard
         </button>
       )}
     </div>

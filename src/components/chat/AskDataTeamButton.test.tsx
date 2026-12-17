@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 /**
- * "Ask Data Team" shows only where the org's config names a channel for the
+ * "Ask data team" shows only where the org's config names a channel for the
  * data team (/api/slack/status → dataTeam) and names it; the server, not the
  * button, picks where the post goes, and refuses a send whose sender was shown
  * a name that has since changed. The status is asked once per page load; a
@@ -48,7 +48,7 @@ describe('AskDataTeamButton', () => {
       </>,
     );
 
-    await waitFor(() => expect(screen.getAllByRole('button', { name: /Ask Data Team/ })).toHaveLength(2));
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /Ask data team/ })).toHaveLength(2));
     expect(statusCalls()).toBe(1);
   });
 
@@ -57,7 +57,7 @@ describe('AskDataTeamButton', () => {
     const AskDataTeamButton = await loadButton();
 
     render(<AskDataTeamButton sessionId="s1" messageId="m1" />);
-    fireEvent.click(await screen.findByRole('button', { name: /Ask Data Team/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Ask data team/ }));
     expect(screen.getByRole('dialog').textContent).toContain('Send a message to #data-help on Slack');
     fireEvent.click(screen.getByRole('button', { name: 'Send to #data-help' }));
 
@@ -81,7 +81,7 @@ describe('AskDataTeamButton', () => {
     const AskDataTeamButton = await loadButton();
 
     render(<AskDataTeamButton sessionId="s1" messageId="m1" />);
-    fireEvent.click(await screen.findByRole('button', { name: /Ask Data Team/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Ask data team/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Send to #data-help' }));
 
     expect(await screen.findByRole('button', { name: 'Send to #new-help' })).toBeTruthy();
@@ -100,7 +100,7 @@ describe('AskDataTeamButton', () => {
     const AskDataTeamButton = await loadButton();
 
     render(<AskDataTeamButton sessionId="s1" messageId="m1" />);
-    fireEvent.click(await screen.findByRole('button', { name: /Ask Data Team/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Ask data team/ }));
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'which table has refunds?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send to #data-help' }));
 
@@ -147,6 +147,6 @@ describe('AskDataTeamButton', () => {
     render(<AskDataTeamButton sessionId="s1" messageId="m2" />);
     await waitFor(() => expect(statusCalls()).toBe(2));
     // The new button asks again and shows; the first keeps what it was told.
-    await waitFor(() => expect(screen.getAllByRole('button', { name: /Ask Data Team/ })).toHaveLength(1));
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /Ask data team/ })).toHaveLength(1));
   });
 });

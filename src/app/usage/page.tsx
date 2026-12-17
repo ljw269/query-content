@@ -90,7 +90,7 @@ export default async function UsagePage() {
         <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
           <div className="space-y-1">
             <BackLink href="/settings/admin">Admin</BackLink>
-            <h1 className="text-3xl font-bold">Usage Dashboard</h1>
+            <h1 className="text-3xl font-bold">Usage dashboard</h1>
           </div>
 
           <UsageDashboard

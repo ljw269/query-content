@@ -195,7 +195,7 @@ describe('LandingExplore', () => {
     serve({ dashboards: [dashboard('Revenue')], publicApps: [app('Team app')] });
     render(<LandingExplore />);
     fireEvent.mouseDown(await screen.findByRole('tab', { name: /Apps/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Bookmark to My Apps' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bookmark app' }));
     await waitFor(() => expect(fetch).toHaveBeenCalledWith('/api/workflows/Team app/bookmark', { method: 'POST' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Remove bookmark' }).getAttribute('aria-pressed')).toBe('true'));
 
