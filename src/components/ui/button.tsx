@@ -23,7 +23,7 @@ const buttonVariants = cva(
         link: "text-primary-text underline-offset-4 hover:underline",
         // The composer's toolbar buttons: a quiet glyph on a muted hover.
         toolbar: "text-icon hover:bg-muted",
-        // The quiet pill under an answer (Copy, Ask Data Team, View SQL Query).
+        // The quiet pill under an answer (Copy, Ask data team, View SQL query).
         chip: "rounded-full border border-border bg-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
       },
       // Every size steps up below `md` and back down at `md`. A 36px `icon`

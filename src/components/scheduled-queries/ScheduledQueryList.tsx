@@ -145,10 +145,10 @@ export function ScheduledQueryList({ openHistoryFor }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Scheduled Queries</h2>
+        <h2 className="text-lg font-semibold">Scheduled queries</h2>
         <Button onClick={handleCreate} size="sm" className="gap-1.5">
           <Plus className="w-4 h-4" />
-          New Query
+          New query
         </Button>
       </div>
 

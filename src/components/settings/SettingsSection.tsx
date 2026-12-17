@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 interface SettingsSectionProps {
   title: React.ReactNode;
   description?: React.ReactNode;
-  /** One control (a link button, Sign Out) set beside the header, at the width every action shares. */
+  /** One control (a link button, Sign out) set beside the header, at the width every action shares. */
   action?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;

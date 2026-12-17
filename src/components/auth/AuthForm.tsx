@@ -162,7 +162,7 @@ export function AuthForm({ error: initialError, returnTo = '/', providers, allow
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>{creating ? 'Create an account' : 'Sign In'}</CardTitle>
+        <CardTitle>{creating ? 'Create an account' : 'Sign in'}</CardTitle>
         <CardDescription>
           {creating
             ? 'Use your email or a sign-in provider. Next, create an organization or join one you were invited to.'
@@ -231,7 +231,7 @@ export function AuthForm({ error: initialError, returnTo = '/', providers, allow
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Signing in...' : hasEmailLink ? 'Email me a sign-in link' : creating ? 'Create account' : 'Sign In'}
+              {loading ? 'Signing in...' : hasEmailLink ? 'Email me a sign-in link' : creating ? 'Create account' : 'Sign in'}
             </Button>
             {/* Outside production the dev login sits next to email-link: one field, both ways in. */}
             {hasEmailLink && hasDevLogin && (

@@ -35,15 +35,15 @@ afterEach(() => {
 describe('ScheduledQueriesPage', () => {
   it('opens the first query when ?history= is repeated', async () => {
     render(await page(['q2', 'q1']));
-    expect(await screen.findByText('Run History: Weekly churn')).toBeTruthy();
-    expect(screen.queryByText('Run History: Daily signups')).toBeNull();
+    expect(await screen.findByText('Run history: Weekly churn')).toBeTruthy();
+    expect(screen.queryByText('Run history: Daily signups')).toBeNull();
   });
 
   it("opens another notification's history when followed while already on the page", async () => {
     const { rerender } = render(await page('q1'));
-    await screen.findByText('Run History: Daily signups');
+    await screen.findByText('Run history: Daily signups');
     rerender(await page('q2'));
-    expect(await screen.findByText('Run History: Weekly churn')).toBeTruthy();
-    expect(screen.queryByText('Run History: Daily signups')).toBeNull();
+    expect(await screen.findByText('Run history: Weekly churn')).toBeTruthy();
+    expect(screen.queryByText('Run history: Daily signups')).toBeNull();
   });
 });

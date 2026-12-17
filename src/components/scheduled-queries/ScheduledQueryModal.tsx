@@ -441,7 +441,7 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor={`sq-sql-${c.key}`}>SQL Query *</Label>
+                <Label htmlFor={`sq-sql-${c.key}`}>SQL query *</Label>
                 <Textarea
                   id={`sq-sql-${c.key}`}
                   value={c.sqlQuery}
@@ -496,7 +496,7 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
 
               <div className="space-y-3 rounded-md border p-4">
                 <label className="flex items-center justify-between cursor-pointer">
-                  <span className="text-sm font-medium">Threshold Alert</span>
+                  <span className="text-sm font-medium">Threshold alert</span>
                   <input
                     type="checkbox"
                     checked={c.thresholdEnabled}
@@ -567,7 +567,7 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor={`sq-alert-msg-${c.key}`}>Custom Alert Message</Label>
+                      <Label htmlFor={`sq-alert-msg-${c.key}`}>Custom alert message</Label>
                       <Input
                         id={`sq-alert-msg-${c.key}`}
                         value={c.alertMessage ?? ''}
@@ -625,13 +625,13 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
 
           {slackConfigured && (
             <div className="space-y-3 rounded-md border p-4">
-              <p className="text-sm font-medium">Slack Notifications</p>
+              <p className="text-sm font-medium">Slack notifications</p>
               <p className="text-xs text-muted-foreground">
                 Post run results to a Slack channel. Replies in the thread start an AI conversation visible in both Slack and the chat UI.
               </p>
 
               <div className="space-y-1.5">
-                <Label>Slack Channels</Label>
+                <Label>Slack channels</Label>
                 {slackChannels.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-1">
                     {slackChannels.map((id) => {
@@ -702,7 +702,7 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
               </div>
 
               <div className="space-y-1.5">
-                <Label>Mention Users</Label>
+                <Label>Mention users</Label>
                 {slackMentionUserIds.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-1">
                     {slackMentionUserIds.map((id) => {
@@ -824,7 +824,7 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
               </label>
 
               <div className="space-y-1.5">
-                <Label>Analysis Instructions</Label>
+                <Label>Analysis instructions</Label>
                 <p className="text-xs text-muted-foreground">
                   Custom instructions for how the AI should analyze the data (optional).{reportActive && ' When a report query is set, they apply to the report.'}
                 </p>
@@ -843,7 +843,7 @@ export function ScheduledQueryModal({ open, onClose, onSaved, editing }: Props) 
               Cancel
             </Button>
             <Button type="submit" disabled={saving}>
-              {saving ? 'Saving…' : editing ? 'Save Changes' : 'Create'}
+              {saving ? 'Saving…' : editing ? 'Save changes' : 'Create'}
             </Button>
           </div>
         </form>

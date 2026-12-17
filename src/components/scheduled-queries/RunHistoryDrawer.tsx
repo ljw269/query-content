@@ -196,7 +196,7 @@ export function RunHistoryDrawer({ queryId, queryName, connectionId, open, onClo
       <SheetContent className="w-full sm:w-[480px] sm:max-w-[480px] p-0 flex flex-col">
         <SheetHeader className="pl-4 pr-14 py-4 border-b min-w-0 shrink-0">
           <SheetTitle className="text-base truncate" title={queryName}>
-            Run History: {queryName}
+            Run history: {queryName}
           </SheetTitle>
           <ConnectionBadge connectionId={connectionId} verb="Runs on" className="self-start" />
         </SheetHeader>
