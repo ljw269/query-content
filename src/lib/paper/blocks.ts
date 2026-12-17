@@ -35,5 +35,5 @@ export function refreshedPayload(
   if (block?.kind === 'slide' && block.visual.type === 'chart') {
     return { ...block, visual: { type: 'chart', chart: withQueryRows('chart', block.visual.chart as ChartConfig, result) } };
   }
-  throw new ArtifactResultError('This block shows figures computed from a query, not its rows: ask query to refresh it.');
+  throw new ArtifactResultError('This block shows figures computed from a query, not its rows: ask Query to refresh it.');
 }

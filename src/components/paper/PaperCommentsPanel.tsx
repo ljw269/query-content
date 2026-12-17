@@ -154,7 +154,7 @@ export function PaperCommentsPanel({ paperId, comments, currentUserId, canCommen
             <Composer
               paperId={paperId}
               autoFocus
-              placeholder="Comment, @ to mention someone, or @query to ask query"
+              placeholder="Comment, @ to mention someone, or @query to ask Query"
               onSubmit={async (text) => {
                 const comment = await post({ content: text, quoted_text: draft.quote, block_id: draft.blockId, occurrence: draft.occurrence, context: draft.context });
                 if (comment) onDraftDone(comment.id);
@@ -220,7 +220,7 @@ export function PaperCommentsPanel({ paperId, comments, currentUserId, canCommen
               </div>
               {canComment && !thread.resolved_at && activeThreadId === thread.id && (
                 <div className="mt-2" onClick={(e) => e.stopPropagation()}>
-                  <Composer paperId={paperId} placeholder="Reply… (@ to mention, @query to ask query)" onSubmit={async (text) => !!(await post({ content: text, parent_id: thread.id }))} />
+                  <Composer paperId={paperId} placeholder="Reply… (@ to mention, @query to ask Query)" onSubmit={async (text) => !!(await post({ content: text, parent_id: thread.id }))} />
                 </div>
               )}
             </div>

@@ -442,8 +442,8 @@ describe('joining a block with a suggested one', () => {
 
 describe('suggestedByLabel', () => {
   it("names query for its own suggestions and the MCP caller for theirs", () => {
-    expect(suggestedByLabel('query')).toBe('Suggested by query');
-    expect(suggestedByLabel('zidane')).toBe('Suggested by query');
+    expect(suggestedByLabel('query')).toBe('Suggested by Query');
+    expect(suggestedByLabel('zidane')).toBe('Suggested by Query');
     expect(suggestedByLabel('ana@acme.com')).toBe('Suggested by ana@acme.com');
     expect(suggestedByLabel('Someone')).toBe('Suggested by Someone');
   });

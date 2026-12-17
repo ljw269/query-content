@@ -84,7 +84,7 @@ export function DashboardVersionHistory({
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent side="right" className="w-full sm:max-w-xl flex flex-col">
           <SheetHeader>
-            <SheetTitle>Version History</SheetTitle>
+            <SheetTitle>Version history</SheetTitle>
             <SheetDescription>
               Each change the agent makes saves a new version. If you restore one, your current dashboard is saved first.
             </SheetDescription>

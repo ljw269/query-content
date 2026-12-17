@@ -22,7 +22,7 @@ export default async function UsersSettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Admin Tools</CardTitle>
+          <CardTitle>Admin tools</CardTitle>
           <CardDescription>Switch to another user&apos;s account</CardDescription>
         </CardHeader>
         <CardContent>

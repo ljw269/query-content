@@ -244,7 +244,7 @@ export function ChatPanel({
           }
         />
         <footer className="px-4 pb-3 text-center text-xs text-muted-foreground">
-          query can make mistakes.
+          Query can make mistakes.
         </footer>
       </div>
 

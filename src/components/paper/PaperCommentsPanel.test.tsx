@@ -6,7 +6,7 @@ import { PaperCommentsPanel } from './PaperCommentsPanel';
 afterEach(cleanup);
 
 const draft = { quote: 'Revenue rose 12%', blockId: 'p1', occurrence: 0, context: null };
-const placeholder = 'Comment, @ to mention someone, or @query to ask query';
+const placeholder = 'Comment, @ to mention someone, or @query to ask Query';
 
 function panel(canComment: boolean) {
   return (

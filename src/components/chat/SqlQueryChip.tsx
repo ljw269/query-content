@@ -37,7 +37,7 @@ export function SqlQueryChip({ sql, label }: { sql: string; label: string }) {
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 sm:max-w-[520px]">
         <SheetHeader className="flex-row items-center gap-3 border-b py-3 pr-14">
-          <SheetTitle className="text-sm">SQL Query</SheetTitle>
+          <SheetTitle className="text-sm">SQL query</SheetTitle>
           <SheetDescription className="sr-only">{hint ?? 'The query behind this answer'}</SheetDescription>
           <Button variant="chip" size="chip" className="ml-auto" onClick={() => void copy()}>
             {copied ? <Check aria-hidden /> : <Copy aria-hidden />}

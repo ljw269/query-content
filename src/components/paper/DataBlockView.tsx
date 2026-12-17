@@ -190,7 +190,7 @@ function PaperDataBlockView({ node, editor, updateAttributes, deleteNode, select
             {attrs.kind === 'table' ? <Table2 className="h-3 w-3" /> : <BarChart3 className="h-3 w-3" />}
             {attrs.refreshedAt ? `Data as of ${formatDate(attrs.refreshedAt)}` : 'Snapshot'}
           </span>
-          {!attrs.sql && attrs.kind !== 'table' && canEdit && <span>No saved SQL: ask query to refresh it</span>}
+          {!attrs.sql && attrs.kind !== 'table' && canEdit && <span>No saved SQL: ask Query to refresh it</span>}
           <span className="flex-1" />
           {canEdit && (
             <span className="flex items-center gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover/block:opacity-100 md:group-focus-within/block:opacity-100">

@@ -110,7 +110,7 @@ export default function PapersPage() {
         <div className="text-center py-16 space-y-4">
           <FileText className="h-12 w-12 mx-auto text-muted-foreground/40" />
           <p className="text-muted-foreground">{tab === 'shared' ? 'Nothing shared with you yet' : 'No papers yet'}</p>
-          <p className="text-sm text-muted-foreground/60">Start a doc, invite your team, and ask query to pull in the numbers</p>
+          <p className="text-sm text-muted-foreground/60">Start a doc, invite your team, and ask Query to pull in the numbers</p>
           <div className="flex justify-center"><NewPaperButton /></div>
         </div>
       ) : (

@@ -112,7 +112,7 @@ const BUILT_IN_DESCRIPTIONS: Record<BuiltInIntegrationName, ConnectorDescription
     howItWorks: [
       'Scheduled queries and alerts post their results to the channels you pick, and people can get a DM when a run they asked about finishes.',
       "Replies in a scheduled post's thread are answered by the agent, for people in your org.",
-      'With a data team channel set, chat answers get an Ask Data Team button that posts a link to the conversation there.',
+      'With a data team channel set, chat answers get an Ask data team button that posts a link to the conversation there.',
       "Set the Request URL below in your Slack app's Event Subscriptions, so Slack sends those replies here.",
     ],
   },

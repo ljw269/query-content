@@ -108,7 +108,7 @@ export function ShareDialog({ sessionId, open, onOpenChange }: ShareDialogProps)
     <Dialog open={open} onOpenChange={(v) => { if (!v) reset(); onOpenChange(v); }}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Share Conversation</DialogTitle>
+          <DialogTitle>Share conversation</DialogTitle>
           <DialogDescription>
             Copy the link or share this conversation to a Slack channel.
           </DialogDescription>
@@ -120,7 +120,7 @@ export function ShareDialog({ sessionId, open, onOpenChange }: ShareDialogProps)
         >
           <CopyIcon className="h-4 w-4 text-muted-foreground shrink-0" />
           <div>
-            <div className="text-sm font-medium">Copy Link</div>
+            <div className="text-sm font-medium">Copy link</div>
           </div>
         </button>
 

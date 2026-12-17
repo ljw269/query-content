@@ -102,13 +102,13 @@ export function AskDataTeamButton({ sessionId, messageId }: AskDataTeamButtonPro
     <>
       <Button variant="chip" size="chip" onClick={() => setOpen(true)}>
         <HelpIcon className="size-3.5" />
-        Ask Data Team
+        Ask data team
       </Button>
 
       <Dialog open={open} onOpenChange={(v) => { if (!v) setNote(''); setOpen(v); }}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Ask the Data Team</DialogTitle>
+            <DialogTitle>Ask the data team</DialogTitle>
             <DialogDescription>
               Send a message to <span className="font-medium">#{channelName}</span> on Slack with a link to this conversation.
             </DialogDescription>

@@ -210,7 +210,7 @@ export function DashboardChatSidebar({
     <div className="flex flex-col h-full border-l bg-background">
       <div className="px-3 py-2 border-b flex items-center justify-between">
         <div className="min-w-0">
-          <h2 className="text-sm font-medium">Dashboard Chat</h2>
+          <h2 className="text-sm font-medium">Dashboard chat</h2>
           <p className="text-xs text-muted-foreground truncate">Tell me what to add or change</p>
         </div>
         <button

@@ -412,7 +412,7 @@ export function MessageBubble({ message, sessionId, enableCollaboration = false,
               ))}
               <AskDataTeamButton sessionId={sessionId} messageId={message.id} />
               {sqlBlocks.map((sql, i) => (
-                <SqlQueryChip key={i} sql={sql} label={sqlBlocks.length > 1 ? `SQL Query ${i + 1}` : 'View SQL Query'} />
+                <SqlQueryChip key={i} sql={sql} label={sqlBlocks.length > 1 ? `SQL query ${i + 1}` : 'View SQL query'} />
               ))}
               {isOwner && onFeedbackSubmit && onFeedbackRemove && (
                 <MessageFeedback

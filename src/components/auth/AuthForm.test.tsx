@@ -93,13 +93,13 @@ describe('AuthForm', () => {
     signIn.mockResolvedValue({ ok: true, status: 200, url: '/', error: undefined });
     render(<AuthForm providers={[DEV]} allowedEmailDomains={[]} firstRun={{ awaitingOwner: false }} />);
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'owner@gmail.com' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Sign In' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     await vi.waitFor(() => expect(signIn).toHaveBeenCalledWith('credentials', { email: 'owner@gmail.com', redirect: false, redirectTo: '/' }));
   });
 
   it('keeps the dev-only form as it was', () => {
     renderForm([DEV]);
-    expect(screen.getByRole('button', { name: 'Sign In' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Email me a sign-in link' })).toBeNull();
   });
   describe('open sign-up (multi-tenant)', () => {
@@ -113,7 +113,7 @@ describe('AuthForm', () => {
     it('offers "Create an account" next to sign-in and leaves who may sign in to the server', async () => {
       render(<AuthForm providers={[GOOGLE, EMAIL_LINK]} allowedEmailDomains={['acme.com']} signUp={{ mode: 'sign-in' }} />);
       expect(screen.getByRole('link', { name: 'Create an account' }).getAttribute('href')).toBe('/signup');
-      expect(screen.getByText('Sign In')).toBeTruthy();
+      expect(screen.getByText('Sign in')).toBeTruthy();
       submit('new@gmail.com');
       expect(await screen.findByRole('status')).toBeTruthy();
       expect(signIn).toHaveBeenCalledWith('email-link', { email: 'new@gmail.com', redirect: false, redirectTo: '/' });

@@ -34,7 +34,7 @@ async function fakeApi(input: RequestInfo | URL, init?: RequestInit): Promise<Re
 
 async function createWithCustomCron(cron: string) {
   fireEvent.change(await screen.findByLabelText('Name *'), { target: { value: 'Monthly revenue' } });
-  fireEvent.change(screen.getByLabelText('SQL Query *'), { target: { value: 'SELECT 1' } });
+  fireEvent.change(screen.getByLabelText('SQL query *'), { target: { value: 'SELECT 1' } });
   fireEvent.click(screen.getByRole('button', { name: 'Custom' }));
   fireEvent.change(screen.getByPlaceholderText('e.g. 0 9 * * 1-5'), { target: { value: cron } });
   fireEvent.click(screen.getByRole('button', { name: 'Create' }));
@@ -120,7 +120,7 @@ describe('ScheduledQueryModal', () => {
   it('refuses a custom cron whose day never occurs without saving', async () => {
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={() => {}} />);
     fireEvent.change(await screen.findByLabelText('Name *'), { target: { value: 'Leap check' } });
-    fireEvent.change(screen.getByLabelText('SQL Query *'), { target: { value: 'SELECT 1' } });
+    fireEvent.change(screen.getByLabelText('SQL query *'), { target: { value: 'SELECT 1' } });
     fireEvent.click(screen.getByRole('button', { name: 'Custom' }));
     fireEvent.change(screen.getByPlaceholderText('e.g. 0 9 * * 1-5'), { target: { value: '0 0 31 2 *' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create' }));
@@ -140,14 +140,14 @@ describe('ScheduledQueryModal', () => {
 
   it('offers exactly the threshold metrics the API accepts', async () => {
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={() => {}} />);
-    fireEvent.click(await screen.findByRole('checkbox', { name: 'Threshold Alert' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Threshold alert' }));
 
     expect(optionValues('Sum')).toEqual([...THRESHOLD_METRICS]);
   });
 
   it('offers exactly the threshold operators the API accepts', async () => {
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={() => {}} />);
-    fireEvent.click(await screen.findByRole('checkbox', { name: 'Threshold Alert' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Threshold alert' }));
 
     expect(optionValues('= Equal')).toEqual([...THRESHOLD_OPERATORS]);
   });
@@ -156,7 +156,7 @@ describe('ScheduledQueryModal', () => {
     const onSaved = vi.fn();
     const legacy = editingWith({ thresholdMetric: 'max', thresholdOperator: '>' });
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={onSaved} editing={legacy} />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Save Changes' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Save changes' }));
 
     await waitFor(() => expect(onSaved).toHaveBeenCalled());
     expect(patches[0].checks).toMatchObject([{ thresholdMetric: 'row_count', thresholdOperator: 'gt' }]);
@@ -217,7 +217,7 @@ describe('ScheduledQueryModal', () => {
     it('saves the values the warnings announce', async () => {
       const onSaved = vi.fn();
       render(<ScheduledQueryModal open onClose={() => {}} onSaved={onSaved} editing={legacy} />);
-      fireEvent.click(await screen.findByRole('button', { name: 'Save Changes' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Save changes' }));
 
       await waitFor(() => expect(onSaved).toHaveBeenCalled());
       expect((patches[0].checks as unknown[])[1]).toMatchObject({ thresholdMetric: 'row_count', thresholdColumn: null, thresholdOperator: 'gt' });
@@ -251,8 +251,8 @@ describe('ScheduledQueryModal', () => {
   it('report query forces thresholds, including on a new row', async () => {
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={() => {}} />);
     fireEvent.click(await screen.findByRole('button', { name: '+ Add check' }));
-    fireEvent.click(checkSection(1).getByRole('checkbox', { name: 'Threshold Alert' }));
-    const toggles = () => screen.getAllByRole('checkbox', { name: 'Threshold Alert' }) as HTMLInputElement[];
+    fireEvent.click(checkSection(1).getByRole('checkbox', { name: 'Threshold alert' }));
+    const toggles = () => screen.getAllByRole('checkbox', { name: 'Threshold alert' }) as HTMLInputElement[];
     expect(toggles().map((t) => t.checked)).toEqual([true, false]);
 
     fireEvent.click(screen.getByRole('checkbox', { name: 'Same query as above' }));
@@ -267,9 +267,9 @@ describe('ScheduledQueryModal', () => {
     const stored = { ...editingWith({}, {}), reportSqlQuery: 'SELECT * FROM report' };
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={() => {}} editing={stored} />);
     await screen.findByLabelText('Name *');
-    fireEvent.click(checkSection(2).getByRole('checkbox', { name: 'Threshold Alert' }));
+    fireEvent.click(checkSection(2).getByRole('checkbox', { name: 'Threshold alert' }));
 
-    const toggles = screen.getAllByRole('checkbox', { name: 'Threshold Alert' }) as HTMLInputElement[];
+    const toggles = screen.getAllByRole('checkbox', { name: 'Threshold alert' }) as HTMLInputElement[];
     expect(toggles.map((t) => [t.checked, t.disabled])).toEqual([[true, true], [true, true]]);
     expect((screen.getByLabelText('Report SQL') as HTMLTextAreaElement).value).toBe('SELECT * FROM report');
   });
@@ -278,8 +278,8 @@ describe('ScheduledQueryModal', () => {
     const onSaved = vi.fn();
     render(<ScheduledQueryModal open onClose={() => {}} onSaved={onSaved} editing={editingWith({}, { cronExpression: '0 * * * *' })} />);
     fireEvent.click(await screen.findByRole('button', { name: '+ Add check' }));
-    fireEvent.change(checkSection(3).getByLabelText('SQL Query *'), { target: { value: 'SELECT 3' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+    fireEvent.change(checkSection(3).getByLabelText('SQL query *'), { target: { value: 'SELECT 3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(onSaved).toHaveBeenCalled());
 
     const body = patches[0];

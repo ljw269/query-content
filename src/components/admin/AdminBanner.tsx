@@ -155,7 +155,7 @@ export function AdminBanner() {
             </>
           ) : (
             <>
-              <span className="hidden sm:inline">Admin Mode: Viewing as </span>
+              <span className="hidden sm:inline">Admin mode: Viewing as </span>
               <strong>{email}</strong>
             </>
           )}

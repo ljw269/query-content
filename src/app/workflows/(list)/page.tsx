@@ -112,7 +112,7 @@ function AppsList() {
         <TabsToolbarRow
           tabs={
             <TabsList>
-              <TabsTrigger value="mine">My Apps</TabsTrigger>
+              <TabsTrigger value="mine">My apps</TabsTrigger>
               <TabsTrigger value="shared">Shared with me</TabsTrigger>
               <TabsTrigger value="explore">Explore</TabsTrigger>
             </TabsList>
@@ -128,7 +128,7 @@ function AppsList() {
           <Button asChild size="field">
             <Link href="/double-agent">
               <Plus className="h-4 w-4" />
-              <TabsToolbarLabel short="New">New App</TabsToolbarLabel>
+              <TabsToolbarLabel short="New">New app</TabsToolbarLabel>
             </Link>
           </Button>
         </TabsToolbarRow>
@@ -207,7 +207,7 @@ function AppGrid({
             <Button asChild>
               <Link href="/double-agent">
                 <Plus className="h-4 w-4" />
-                Create App
+                Create app
               </Link>
             </Button>
           </div>

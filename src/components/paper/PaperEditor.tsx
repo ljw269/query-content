@@ -155,7 +155,7 @@ export function PaperEditor({ paperId, provider, user, canEdit, canComment, onAs
       uploadImage: () => fileInput.current?.click(),
       askQuery: () => {
         if (canAsk) openAsk(false);
-        else toast.error('Only editors can ask query');
+        else toast.error('Only editors can ask Query');
       },
       insertFrom: onInsertFrom,
       canAsk,
@@ -179,7 +179,7 @@ export function PaperEditor({ paperId, provider, user, canEdit, canComment, onAs
           CollaborationCaret.configure({ provider, user }),
           Placeholder.configure({
             placeholder: ({ node, pos }) =>
-              node.type.name === 'heading' ? 'Heading' : pos === 0 ? "Start writing, type '/' for blocks, or press space to ask query" : "Type '/' for commands, or space to ask query",
+              node.type.name === 'heading' ? 'Heading' : pos === 0 ? "Start writing, type '/' for blocks, or press space to ask Query" : "Type '/' for commands, or space to ask Query",
             showOnlyCurrent: true,
           }),
           // Read when the menu runs a command, never during render.
@@ -479,8 +479,8 @@ export function PaperEditor({ paperId, provider, user, canEdit, canComment, onAs
             )}
             {canComment && <ToolbarButton label="Comment" onClick={startThread}><MessageSquarePlus className="h-3.5 w-3.5" /><span className="text-xs">Comment</span></ToolbarButton>}
             {canEdit && (
-              <ToolbarButton label="Ask query about this" onClick={() => openAsk(true)}>
-                <Sparkles className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" /><span className="text-xs">Ask query</span>
+              <ToolbarButton label="Ask Query about this" onClick={() => openAsk(true)}>
+                <Sparkles className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" /><span className="text-xs">Ask Query</span>
               </ToolbarButton>
             )}
           </div>
@@ -491,7 +491,7 @@ export function PaperEditor({ paperId, provider, user, canEdit, canComment, onAs
         <div className="absolute inset-x-0 top-12 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
           {canAsk && (
             <button type="button" onClick={() => { editor.commands.focus('start'); openAsk(false); }} className="flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-accent hover:text-foreground">
-              <Sparkles className="h-4 w-4 text-violet-600 dark:text-violet-300" /> Ask query to draft
+              <Sparkles className="h-4 w-4 text-violet-600 dark:text-violet-300" /> Ask Query to draft
             </button>
           )}
           {PAPER_TEMPLATES.filter((t) => t.markdown).map((t) => (

@@ -1,11 +1,12 @@
-// What the agent is called inside papers: "Ask query", "query suggestions",
+// What the agent is called inside papers: "Ask Query", "Query suggests",
 // "@query" in a comment. Browser-safe. The agent itself is the app's usual
 // one; this is only its name in the paper UI and in what it writes there.
 
-export const ASSISTANT_NAME = 'query';
+export const ASSISTANT_NAME = 'Query';
 
-/** The author recorded on its suggestions (SuggestionAttr.author). */
-export const ASSISTANT_AUTHOR = ASSISTANT_NAME;
+/** The author recorded on its suggestions (SuggestionAttr.author). Stored in
+ * papers, so it stays lowercase: ASSISTANT_NAME is only what people see. */
+export const ASSISTANT_AUTHOR = 'query';
 
 /** Authors older papers carry for the same agent. */
 const ASSISTANT_ALIASES = new Set([ASSISTANT_AUTHOR, 'zidane']);

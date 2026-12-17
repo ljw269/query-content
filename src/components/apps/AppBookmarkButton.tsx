@@ -19,7 +19,7 @@ export function AppBookmarkButton({
   onChange?: (id: string, bookmarked: boolean) => void;
 }) {
   const { bookmarked, busy, toggle } = useAppBookmark(appId, initial, onChange);
-  const label = bookmarked ? 'Remove bookmark' : 'Bookmark to My Apps';
+  const label = bookmarked ? 'Remove bookmark' : 'Bookmark app';
   return (
     <Button
       variant="ghost"

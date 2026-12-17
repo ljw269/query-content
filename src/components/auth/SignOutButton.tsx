@@ -19,7 +19,7 @@ export function SignOutButton() {
 
   return (
     <Button type="button" variant="destructive" onClick={handleClick} disabled={pending}>
-      {pending ? 'Signing out...' : 'Sign Out'}
+      {pending ? 'Signing out...' : 'Sign out'}
     </Button>
   );
 }

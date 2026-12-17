@@ -73,7 +73,7 @@ export function PaperChatSidebar({ sessionId, paperId, prompt, onPromptConsumed,
         <div className="flex min-w-0 items-center gap-2">
           <Sparkles className="h-4 w-4 text-violet-600 dark:text-violet-300" />
           <div className="min-w-0">
-            <h2 className="text-sm font-medium">Ask query</h2>
+            <h2 className="text-sm font-medium">Ask Query</h2>
             <p className="truncate text-xs text-muted-foreground">Edits show up as suggestions you can accept</p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function PaperChatSidebar({ sessionId, paperId, prompt, onPromptConsumed,
           canDownload={canDownload}
           onDeleteMessage={deleteMessage}
           disabled={!historyLoaded}
-          inputPlaceholder={historyLoaded ? 'Ask query to write, chart or review…' : 'Loading conversation…'}
+          inputPlaceholder={historyLoaded ? 'Ask Query to write, chart or review…' : 'Loading conversation…'}
           inputDraft={draft}
           emptyState={
             <div className="flex h-full flex-col items-center justify-center space-y-3 px-4 text-muted-foreground">

@@ -335,8 +335,8 @@ describe('MessageBubble SQL query', () => {
     const { container } = render(<MessageBubble message={message} sessionId="s1" />);
     expect(container.querySelector('details')).toBeNull();
     expect(container.textContent).not.toContain('SELECT 1');
-    fireEvent.click(screen.getByRole('button', { name: 'View SQL Query' }));
-    const pane = await screen.findByRole('dialog', { name: 'SQL Query' });
+    fireEvent.click(screen.getByRole('button', { name: 'View SQL query' }));
+    const pane = await screen.findByRole('dialog', { name: 'SQL query' });
     expect(pane.textContent).toContain('SELECT 1');
   });
 
@@ -344,14 +344,14 @@ describe('MessageBubble SQL query', () => {
     const two = { ...message, content: `${message.content}\n\nMore.\n\n<details>\n<summary>View SQL Query</summary>\n\n\`\`\`sql\nSELECT 2\n\`\`\`\n</details>` };
     const { container } = render(<MessageBubble message={two} sessionId="s1" />);
     expect(container.textContent).not.toMatch(/SELECT [12]/);
-    expect(screen.getByRole('button', { name: 'SQL Query 1' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'SQL Query 2' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'SQL query 1' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'SQL query 2' })).toBeTruthy();
   });
 
   it('keeps the SQL inline where there is no action row', () => {
     const { container } = render(<MessageBubble message={message} />);
     expect(container.querySelector('details')).not.toBeNull();
-    expect(screen.queryByRole('button', { name: 'View SQL Query' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'View SQL query' })).toBeNull();
   });
 });
 

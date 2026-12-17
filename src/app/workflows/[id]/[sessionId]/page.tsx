@@ -207,7 +207,7 @@ export default function WorkflowChatSessionPage() {
         >
           {/* Agent identity */}
           <div className="px-3 py-3 border-b space-y-1">
-            <BackLink href="/workflows">My Apps</BackLink>
+            <BackLink href="/workflows">Apps</BackLink>
             <p className="font-semibold text-sm truncate">{workflow?.name ?? '...'}</p>
             {workflow?.description && (
               <p className="text-xs text-muted-foreground line-clamp-2">{workflow.description}</p>
@@ -217,7 +217,7 @@ export default function WorkflowChatSessionPage() {
           {/* New chat */}
           <div className="px-3 py-2 border-b">
             <Button size="sm" className="w-full text-xs" onClick={handleNewChat}>
-              + New Chat
+              + New chat
             </Button>
           </div>
 

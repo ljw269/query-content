@@ -94,6 +94,6 @@ describe('refreshedPayload', () => {
   });
   it('refuses blocks whose figures were computed', () => {
     const kpis: StoryBlock = { kind: 'kpis', tiles: [{ label: 'ARR', value: 3 }] };
-    expect(() => refreshedPayload('story', kpis, result)).toThrow(/ask query/);
+    expect(() => refreshedPayload('story', kpis, result)).toThrow(/ask Query/);
   });
 });
