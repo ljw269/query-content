@@ -134,7 +134,7 @@ export default function WorkflowDetailPage() {
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <p className="text-muted-foreground mb-4">Workflow not found</p>
-            <Link href="/workflows"><Button>Back to My Apps</Button></Link>
+            <Link href="/workflows"><Button>Back to apps</Button></Link>
           </div>
         </div>
       </AppShell>
@@ -148,7 +148,7 @@ export default function WorkflowDetailPage() {
       <AppShell>
         <div className="scrollbar-stable flex-1 overflow-y-auto overflow-x-hidden">
           <div className="max-w-2xl mx-auto p-6 space-y-6">
-            <h1 className="text-lg font-semibold">Edit Agent</h1>
+            <h1 className="text-lg font-semibold">Edit agent</h1>
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium">Name</label>
@@ -168,7 +168,7 @@ export default function WorkflowDetailPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-sm font-medium">System Prompt</label>
+                <label className="text-sm font-medium">System prompt</label>
                 <textarea
                   value={editSystemPrompt}
                   onChange={(e) => setEditSystemPrompt(e.target.value)}
@@ -189,7 +189,7 @@ export default function WorkflowDetailPage() {
               </div>
               <div className="flex gap-2">
                 <Button onClick={handleSave} disabled={saving}>
-                  {saving ? 'Saving...' : 'Save Changes'}
+                  {saving ? 'Saving...' : 'Save changes'}
                 </Button>
                 <Link href={`/workflows/${workflowId}`}>
                   <Button variant="outline">Cancel</Button>
@@ -221,7 +221,7 @@ export default function WorkflowDetailPage() {
       <div className="scrollbar-stable flex-1 overflow-y-auto overflow-x-hidden">
         <div className="max-w-2xl w-full mx-auto px-4 py-6 md:py-12 space-y-10">
           <div className="space-y-3">
-            <BackLink href="/workflows">My Apps</BackLink>
+            <BackLink href="/workflows">Apps</BackLink>
             <div className="flex items-center gap-2">
               <h1 className="text-3xl font-bold">{workflow.name}</h1>
             </div>
@@ -248,7 +248,7 @@ export default function WorkflowDetailPage() {
           <div className="flex flex-col gap-2 sm:flex-row">
             {workflow.has_app && (
               <Button size="lg" onClick={() => handleStartChat('app')} disabled={starting} className="w-full sm:w-auto px-8">
-                Open App
+                Open app
               </Button>
             )}
             <Button
@@ -258,7 +258,7 @@ export default function WorkflowDetailPage() {
               disabled={starting}
               className="w-full sm:w-auto px-8"
             >
-              {starting ? 'Starting...' : 'Start New Chat'}
+              {starting ? 'Starting...' : 'Start new chat'}
             </Button>
             {canEdit && (
               <Link href={`/double-agent?workflow=${workflowId}`}>
@@ -272,7 +272,7 @@ export default function WorkflowDetailPage() {
           {/* Session history */}
           {sessions.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">Recent Chats</h2>
+              <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">Recent chats</h2>
               <div className="space-y-1">
                 {sessions.map((s) => (
                   <Link

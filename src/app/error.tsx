@@ -33,9 +33,9 @@ export default function Error({
           )}
         </CardContent>
         <CardFooter className="flex gap-2">
-          <Button onClick={reset}>Try Again</Button>
+          <Button onClick={reset}>Try again</Button>
           <Button variant="outline" onClick={() => window.location.href = '/'}>
-            Go Home
+            Go home
           </Button>
         </CardFooter>
       </Card>

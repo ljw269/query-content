@@ -90,8 +90,8 @@ export function AppCard({
               className="h-9 w-9 md:h-7 md:w-7"
               onClick={handleBookmark}
               disabled={bookmark.busy}
-              title={bookmark.bookmarked ? 'Remove bookmark' : 'Bookmark to My Apps'}
-              aria-label={bookmark.bookmarked ? 'Remove bookmark' : 'Bookmark to My Apps'}
+              title={bookmark.bookmarked ? 'Remove bookmark' : 'Bookmark app'}
+              aria-label={bookmark.bookmarked ? 'Remove bookmark' : 'Bookmark app'}
               aria-pressed={bookmark.bookmarked}
             >
               <Bookmark className={`h-3.5 w-3.5 ${bookmark.bookmarked ? 'fill-current' : ''}`} />

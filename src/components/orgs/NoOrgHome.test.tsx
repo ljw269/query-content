@@ -52,7 +52,7 @@ describe('NoOrgHome', () => {
     expect(screen.getByText(/signed in as new@gmail\.com/)).toBeTruthy();
     expect(await screen.findByRole('button', { name: 'Create organization' })).toBeTruthy();
     expect(screen.queryByText('Current')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Sign Out' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
   });
 
   it('accepting an invitation joins it and reloads into it', async () => {

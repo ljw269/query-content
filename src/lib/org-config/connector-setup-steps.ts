@@ -97,7 +97,7 @@ const BUILT_IN_SETUP_STEPS: Record<BuiltInIntegrationName, readonly string[]> = 
     'Click Test, then Save. Save before the next step: Slack checks the Request URL with a request signed with this secret.',
     'In the Slack app, turn on Event Subscriptions and paste the Request URL shown on this card. Under Subscribe to bot events, add `message.channels` and `message.groups`, then save.',
     'Invite the app into each channel it should answer in: type `/invite @<app name>` there. Slack sends the app only messages from channels it is a member of, so replies elsewhere go unanswered, even though `chat:write.public` lets it post there.',
-    'Optional: to show Ask Data Team under chat answers, set `dataTeamChannelId` to the ID of the channel those requests should go to (at the bottom of the channel\'s details in Slack) and `dataTeamChannelName` to its name without the "#". Invite the app there if the channel is private.',
+    'Optional: to show Ask data team under chat answers, set `dataTeamChannelId` to the ID of the channel those requests should go to (at the bottom of the channel\'s details in Slack) and `dataTeamChannelName` to its name without the "#". Invite the app there if the channel is private.',
   ],
 };
 

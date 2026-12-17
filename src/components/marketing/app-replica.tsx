@@ -190,14 +190,14 @@ function StepIcon({ done }: { done: boolean }) {
   );
 }
 
-/** The assistant action row: Copy, Download CSV, Ask Data Team, thumbs. */
+/** The assistant action row: Copy, Download CSV, Ask data team, thumbs. */
 export function AnswerActions({ csv = true }: { csv?: boolean }) {
   const pill = 'inline-flex h-6 items-center gap-1.5 rounded-full border border-border px-2.5 text-xs font-medium text-muted-foreground';
   return (
     <div className="mt-1.5 flex w-full flex-wrap items-start gap-2 px-1">
       <span className={pill}><Copy className="size-3.5" /> Copy</span>
       {csv && <span className={pill}>Download CSV</span>}
-      <span className={pill}>Ask Data Team</span>
+      <span className={pill}>Ask data team</span>
       <span className="flex items-center gap-1 text-muted-foreground">
         <ThumbIcon /> <ThumbIcon down />
       </span>

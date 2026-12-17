@@ -38,7 +38,7 @@ export default function DashboardListPage() {
         <TabsToolbarRow
           tabs={
             <TabsList>
-              <TabsTrigger value="mine">My Dashboards</TabsTrigger>
+              <TabsTrigger value="mine">My dashboards</TabsTrigger>
               <TabsTrigger value="bookmarks">Bookmarks</TabsTrigger>
               <TabsTrigger value="explore">Explore</TabsTrigger>
             </TabsList>

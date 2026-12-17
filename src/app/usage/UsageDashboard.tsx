@@ -276,7 +276,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Users</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Active users</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-1">
@@ -298,7 +298,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Viewers</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Active viewers</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-1">
@@ -342,7 +342,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Estimated Spend</CardTitle>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Estimated spend</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-1">
@@ -389,7 +389,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
       <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 transition-opacity ${loading ? 'opacity-50' : ''}`}>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Active Users</CardTitle>
+            <CardTitle className="text-sm font-medium">Active users</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -400,7 +400,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Active Viewers</CardTitle>
+            <CardTitle className="text-sm font-medium">Active viewers</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -411,7 +411,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Conversations by Surface</CardTitle>
+            <CardTitle className="text-sm font-medium">Conversations by surface</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart config={surfaceChart(trends.conversations, isDark)} />
@@ -420,7 +420,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Analyst Hours Saved</CardTitle>
+            <CardTitle className="text-sm font-medium">Analyst hours saved</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -436,7 +436,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Token Usage</CardTitle>
+            <CardTitle className="text-sm font-medium">Token usage</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -451,7 +451,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Token Usage by Surface</CardTitle>
+            <CardTitle className="text-sm font-medium">Token usage by surface</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart config={surfaceChart(trends.tokensBySurface, isDark)} />
@@ -460,7 +460,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Estimated Spend</CardTitle>
+            <CardTitle className="text-sm font-medium">Estimated spend</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -487,7 +487,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Estimated Spend by Surface</CardTitle>
+            <CardTitle className="text-sm font-medium">Estimated spend by surface</CardTitle>
           </CardHeader>
           <CardContent>
             {/* Calls outside a run (prompt routing, the nightly judge) have no surface, so
@@ -497,7 +497,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">MCP Users</CardTitle>
+            <CardTitle className="text-sm font-medium">MCP users</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -508,7 +508,7 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium">MCP Tool Calls</CardTitle>
+            <CardTitle className="text-sm font-medium">MCP tool calls</CardTitle>
           </CardHeader>
           <CardContent>
             <UsageChart
@@ -586,10 +586,10 @@ export function UsageDashboard({ data: initial }: { data: UsageData }) {
                 <tr className="border-b text-muted-foreground">
                   <th className="text-left py-2 pr-4 font-medium">Email</th>
                   <th className="text-right py-2 px-4 font-medium">Turns</th>
-                  <th className="text-right py-2 px-4 font-medium">MCP Turns</th>
-                  <th className="text-right py-2 px-4 font-medium">Total Tokens</th>
-                  <th className="text-right py-2 px-4 font-medium">Avg Tokens/Turn</th>
-                  <th className="text-right py-2 pl-4 font-medium">Est. Spend</th>
+                  <th className="text-right py-2 px-4 font-medium">MCP turns</th>
+                  <th className="text-right py-2 px-4 font-medium">Total tokens</th>
+                  <th className="text-right py-2 px-4 font-medium">Avg tokens per turn</th>
+                  <th className="text-right py-2 pl-4 font-medium">Est. spend</th>
                 </tr>
               </thead>
               <tbody>

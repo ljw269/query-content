@@ -37,7 +37,7 @@ export function useAppBookmark(
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       onChange?.(appId, next);
       if (next) {
-        toast.success("Bookmarked. It's in My Apps.", {
+        toast.success("Bookmarked to apps", {
           action: { label: 'View', onClick: () => router.push('/workflows') },
         });
       }

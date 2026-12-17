@@ -21,7 +21,7 @@ vi.mock('@/components/ui/scroll-area', async () => {
     ScrollArea: ({ children }: { children: React.ReactNode }) => {
       const ref = useRef<HTMLDivElement>(null);
       useLayoutEffect(() => {
-        drawerFrames.push(`${screen.queryByText(/Run History:/)?.textContent} => ${ref.current?.textContent}`);
+        drawerFrames.push(`${screen.queryByText(/Run history:/)?.textContent} => ${ref.current?.textContent}`);
       });
       return <div ref={ref}>{children}</div>;
     },
@@ -43,7 +43,7 @@ afterEach(() => {
 
 async function openLinkedHistoryThenClose(openHistoryFor: string) {
   const view = render(<ScheduledQueryList openHistoryFor={openHistoryFor} />);
-  await screen.findByText('Run History: Weekly churn');
+  await screen.findByText('Run history: Weekly churn');
   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
   return view;
 }
@@ -51,7 +51,7 @@ async function openLinkedHistoryThenClose(openHistoryFor: string) {
 describe('ScheduledQueryList', () => {
   it('opens the run history of the query a notification links to', async () => {
     render(<ScheduledQueryList openHistoryFor="q2" />);
-    expect(await screen.findByText('Run History: Weekly churn')).toBeTruthy();
+    expect(await screen.findByText('Run history: Weekly churn')).toBeTruthy();
   });
 
   it('lists a job whose GET came from a pod that predates checks (no checks key)', async () => {
@@ -64,13 +64,13 @@ describe('ScheduledQueryList', () => {
   it('opens no run history without a linked query', async () => {
     render(<ScheduledQueryList />);
     await screen.findByText('Daily signups');
-    expect(screen.queryByText(/Run History:/)).toBeNull();
+    expect(screen.queryByText(/Run history:/)).toBeNull();
   });
 
   it('opens no run history when the linked query no longer exists', async () => {
     render(<ScheduledQueryList openHistoryFor="deleted" />);
     await screen.findByText('Daily signups');
-    expect(screen.queryByText(/Run History:/)).toBeNull();
+    expect(screen.queryByText(/Run history:/)).toBeNull();
   });
 
   it('removes ?history= from the URL when the linked run history is closed', async () => {
@@ -83,7 +83,7 @@ describe('ScheduledQueryList', () => {
     stubScheduledQueriesFetch([scheduledQuery('q1', 'Daily signups', { isActive: false }), scheduledQuery('q2', 'Weekly churn')]);
     fireEvent.click(screen.getAllByRole('button', { name: 'Pause' })[0]);
     await screen.findByText('Paused');
-    expect(screen.queryByText(/Run History:/)).toBeNull();
+    expect(screen.queryByText(/Run history:/)).toBeNull();
   });
 
   it('shows n checks and the soonest next run', async () => {
@@ -120,7 +120,7 @@ describe('ScheduledQueryList', () => {
     const { rerender } = await openLinkedHistoryThenClose('q2');
     rerender(<ScheduledQueryList />);
     rerender(<ScheduledQueryList openHistoryFor="q2" />);
-    expect(await screen.findByText('Run History: Weekly churn')).toBeTruthy();
+    expect(await screen.findByText('Run history: Weekly churn')).toBeTruthy();
   });
 
   describe('when notifications are followed faster than run history loads', () => {
@@ -152,10 +152,10 @@ describe('ScheduledQueryList', () => {
     async function followAThenB(beforeB?: (resolveRuns: ReturnType<typeof stubDeferredRunHistories>) => Promise<void>) {
       const resolveRuns = stubDeferredRunHistories();
       const view = render(<ScheduledQueryList openHistoryFor="q1" />);
-      await screen.findByText('Run History: Daily signups');
+      await screen.findByText('Run history: Daily signups');
       await beforeB?.(resolveRuns);
       view.rerender(<ScheduledQueryList openHistoryFor="q2" />);
-      await screen.findByText('Run History: Weekly churn');
+      await screen.findByText('Run history: Weekly churn');
       return { resolveRuns, view };
     }
 
@@ -185,7 +185,7 @@ describe('ScheduledQueryList', () => {
     it("never shows the first query's loaded runs under the second's title, not even for one frame", async () => {
       const { resolveRuns } = await followAThenB(aLoaded);
       await resolveRuns('q2', 222);
-      const bFrames = drawerFrames.filter((f) => f.startsWith('Run History: Weekly churn'));
+      const bFrames = drawerFrames.filter((f) => f.startsWith('Run history: Weekly churn'));
       expect(bFrames.length).toBeGreaterThan(0);
       expect(bFrames.filter((f) => f.includes('111 rows'))).toEqual([]);
       expect(screen.getByText('222 rows')).toBeTruthy();
@@ -196,7 +196,7 @@ describe('ScheduledQueryList', () => {
       async (failure) => {
         const { resolveRuns } = await followAThenB(aLoaded);
         await resolveRuns('q2', failure);
-        expect(screen.getByText('Run History: Weekly churn')).toBeTruthy();
+        expect(screen.getByText('Run history: Weekly churn')).toBeTruthy();
         expect(screen.getByText("Couldn't load run history")).toBeTruthy();
         expect(screen.queryByText('111 rows')).toBeNull();
         expect(screen.queryByText('No runs yet')).toBeNull();
@@ -352,7 +352,7 @@ describe('ScheduledQueryList connection', () => {
     stubScheduledQueriesFetch(queries(), [FINANCE, APP_DB]);
     render(<ScheduledQueryList openHistoryFor="q2" />);
     expect((await screen.findByTitle('Runs on App database (PostgreSQL)')).textContent).toBe('App database');
-    await screen.findByText('Run History: Weekly churn');
+    await screen.findByText('Run history: Weekly churn');
     // The list's badge and the drawer's.
     await waitFor(() => expect(screen.getAllByTitle('Runs on Finance (Snowflake)')).toHaveLength(2));
   });
@@ -360,7 +360,7 @@ describe('ScheduledQueryList connection', () => {
   it('names none in a single-connection org', async () => {
     stubScheduledQueriesFetch(queries(), [FINANCE]);
     render(<ScheduledQueryList openHistoryFor="q2" />);
-    await screen.findByText('Run History: Weekly churn');
+    await screen.findByText('Run history: Weekly churn');
     await waitFor(() => expect(vi.mocked(fetch)).toHaveBeenCalledWith('/api/connections'));
     await new Promise((r) => setTimeout(r, 0));
     expect(document.querySelector('[data-connection-id]')).toBeNull();

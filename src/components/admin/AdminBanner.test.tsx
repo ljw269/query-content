@@ -134,7 +134,7 @@ describe('AdminBanner', () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
     expect(screen.queryByText('someone@acme.com')).toBeNull();
     fireEvent.focus(window);
-    expect((await screen.findByText('someone@acme.com')).parentElement!.textContent).toBe('Admin Mode: Viewing as someone@acme.com');
+    expect((await screen.findByText('someone@acme.com')).parentElement!.textContent).toBe('Admin mode: Viewing as someone@acme.com');
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -145,7 +145,7 @@ describe('AdminBanner', () => {
     vi.stubGlobal('location', { ...window.location, reload });
     const fetchMock = status({ isAdmin: true, impersonating: 'someone@acme.com' });
     render(<AdminBanner />);
-    expect((await screen.findByText('someone@acme.com')).parentElement!.textContent).toBe('Admin Mode: Viewing as someone@acme.com');
+    expect((await screen.findByText('someone@acme.com')).parentElement!.textContent).toBe('Admin mode: Viewing as someone@acme.com');
     fireEvent.click(screen.getByRole('button', { name: 'Exit' }));
     await waitFor(() => expect(reload).toHaveBeenCalled());
     expect(atNavigation).toBe(null);
@@ -339,7 +339,7 @@ describe('AdminBanner', () => {
     await waitFor(() => expect(location.href).toBe('/'));
     // Not focused, and no banner was showing, so nothing polled.
     const banner = await within(screen.getByTestId('other-tab')).findByText('first@acme.com');
-    expect(banner.parentElement!.textContent).toBe('Admin Mode: Viewing as first@acme.com');
+    expect(banner.parentElement!.textContent).toBe('Admin mode: Viewing as first@acme.com');
   });
 
   it("moves other tabs' banners to the new target when one switches", async () => {
@@ -350,6 +350,6 @@ describe('AdminBanner', () => {
     fireEvent.click(switchButton);
     await waitFor(() => expect(location.href).toBe('/'));
     const banner = await within(screen.getByTestId('other-tab')).findByText('second@acme.com');
-    expect(banner.parentElement!.textContent).toBe('Admin Mode: Viewing as second@acme.com');
+    expect(banner.parentElement!.textContent).toBe('Admin mode: Viewing as second@acme.com');
   });
 });

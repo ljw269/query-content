@@ -58,7 +58,7 @@ export default async function SettingsPage() {
             </div>
           </SettingsSection>
 
-          <SettingsSection title="Sign Out" description="Sign out of your account" action={<SignOutButton />} />
+          <SettingsSection title="Sign out" description="Sign out of your account" action={<SignOutButton />} />
 
           {email && (
             <SettingsSection
@@ -166,7 +166,7 @@ export default async function SettingsPage() {
       content: (
         <>
           <SettingsSection
-            title="Prompt Routing"
+            title="Prompt routing"
             description="Choose how prompts are routed between chat and dashboard modes"
           >
             <RoutingModeSelector />
@@ -219,7 +219,7 @@ export default async function SettingsPage() {
       icon: <Database className="size-4" />,
       content: (
         <SettingsSection
-          title="Scheduled Queries"
+          title="Scheduled queries"
           description="Schedule recurring SQL queries with threshold alerts"
           action={
             <Button variant="outline" asChild>
