@@ -395,7 +395,7 @@ export default function Home() {
               <LandingExplore query={landingDraft} stickyTop={composerHeight} />
             </div>
             <footer className="shrink-0 px-4 pb-3 text-center text-xs text-muted-foreground">
-              query can make mistakes.
+              Query can make mistakes.
             </footer>
           </div>
         </div>

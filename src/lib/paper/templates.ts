@@ -32,7 +32,7 @@ One paragraph a busy reader can stop after.
 
 ## Evidence
 
-Ask query to add the charts and tables behind the answer.
+Ask Query to add the charts and tables behind the answer.
 
 ## Caveats
 
@@ -50,7 +50,7 @@ Ask query to add the charts and tables behind the answer.
     title: 'Weekly business review',
     markdown: `## Headlines
 
-Ask query: "Add KPI tiles for this week vs last week."
+Ask Query: "Add KPI tiles for this week vs last week."
 
 ## What moved
 

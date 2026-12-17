@@ -32,7 +32,7 @@ export interface SlashItem {
   description: string;
   keywords: string[];
   icon: React.ComponentType<{ className?: string }>;
-  group: 'Basic' | 'Data' | 'query';
+  group: 'Basic' | 'Data' | 'Query';
   run: (editor: Editor, range: Range) => void;
 }
 
@@ -47,7 +47,7 @@ export interface SlashHandlers {
 export function slashItems(handlers: SlashHandlers): SlashItem[] {
   const chain = (editor: Editor, range: Range) => editor.chain().focus().deleteRange(range);
   return [
-    { title: 'Ask query', description: 'Write, analyse or review with your data', keywords: ['ai', 'agent', 'ask', 'write', 'query', 'zidane'], icon: Sparkles, group: 'query', run: (e, r) => { chain(e, r).run(); handlers.askQuery(e); } },
+    { title: 'Ask Query', description: 'Write, analyse or review with your data', keywords: ['ai', 'agent', 'ask', 'write', 'query', 'zidane'], icon: Sparkles, group: 'Query', run: (e, r) => { chain(e, r).run(); handlers.askQuery(e); } },
     { title: 'Text', description: 'Plain paragraph', keywords: ['paragraph', 'p'], icon: Text, group: 'Basic', run: (e, r) => chain(e, r).setParagraph().run() },
     { title: 'Heading 1', description: 'Section title', keywords: ['h1', 'title'], icon: Heading1, group: 'Basic', run: (e, r) => chain(e, r).setHeading({ level: 1 }).run() },
     { title: 'Heading 2', description: 'Sub-section', keywords: ['h2'], icon: Heading2, group: 'Basic', run: (e, r) => chain(e, r).setHeading({ level: 2 }).run() },
@@ -119,7 +119,7 @@ const SlashList = forwardRef<MenuRef, SuggestionProps<SlashItem>>(function Slash
               }}
               className={cn('flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left', i === selected && 'bg-accent text-accent-foreground')}
             >
-              <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-md border bg-background', item.group === 'query' && 'border-violet-300 text-violet-600 dark:text-violet-300')}>
+              <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-md border bg-background', item.group === 'Query' && 'border-violet-300 text-violet-600 dark:text-violet-300')}>
                 <Icon className="h-4 w-4" />
               </span>
               <span className="min-w-0">

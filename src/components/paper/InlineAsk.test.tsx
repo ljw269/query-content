@@ -55,7 +55,7 @@ describe('InlineAsk', () => {
     suggest('later', 'r-later');
     rerender(bar({ agentBusy: true, runId: 'r-later' }));
 
-    expect(screen.queryByText('query suggested 1 change')).not.toBeNull();
+    expect(screen.queryByText('Query suggested 1 change')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Accept all/ }));
     expect(h.resolve).toHaveBeenCalledWith(editor, new Set(['mine']), true);
   });
@@ -78,8 +78,8 @@ describe('InlineAsk', () => {
     // The run clears the chat's error as it starts.
     rerender(bar({ agentBusy: true, runId: null, error: null }));
     rerender(bar({ agentBusy: false, runId: null, error: 'Your organization has reached its run limit' }));
-    expect(screen.queryByText("query couldn't do it: Your organization has reached its run limit")).not.toBeNull();
-    expect(screen.queryByText('query answered in the chat')).toBeNull();
+    expect(screen.queryByText("Query couldn't do it: Your organization has reached its run limit")).not.toBeNull();
+    expect(screen.queryByText('Query answered in the chat')).toBeNull();
   });
 
   it("leaves another run's error to the chat once its own run started, and keeps what it said when one comes later", () => {
@@ -88,7 +88,7 @@ describe('InlineAsk', () => {
     rerender(bar({ agentBusy: true, runId: 'r-mine' }));
     // The run it was queued behind was swept: its error lands in the chat's one error.
     rerender(bar({ agentBusy: false, runId: 'r-mine', error: 'Run interrupted — the process handling it went away' }));
-    expect(screen.queryByText('query answered in the chat')).not.toBeNull();
+    expect(screen.queryByText('Query answered in the chat')).not.toBeNull();
     // Nor does a refused send's bar take a later run's error.
     cleanup();
     const second = render(bar({ agentBusy: false, runId: null }));
@@ -96,7 +96,7 @@ describe('InlineAsk', () => {
     second.rerender(bar({ agentBusy: true, runId: null }));
     second.rerender(bar({ agentBusy: false, runId: null, error: 'Refused' }));
     second.rerender(bar({ agentBusy: false, runId: null, error: 'A later failure' }));
-    expect(screen.queryByText("query couldn't do it: Refused")).not.toBeNull();
+    expect(screen.queryByText("Query couldn't do it: Refused")).not.toBeNull();
   });
 
   it("not told the chat's run, freezes what appeared while it ran", () => {
@@ -108,7 +108,7 @@ describe('InlineAsk', () => {
     rerender(bar({ agentBusy: false }));
     suggest('after', 'r2');
     rerender(bar({ agentBusy: false }));
-    expect(screen.queryByText('query suggested 1 change')).not.toBeNull();
+    expect(screen.queryByText('Query suggested 1 change')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Accept all/ }));
     expect(h.resolve).toHaveBeenCalledWith(editor, new Set(['during']), true);
   });

@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 /** The list pages' headings, shared by each page and its loading state so the two never differ. */
 export const LIST_PAGES = {
-  papers: { title: 'Papers', description: 'Docs you write together, with query and your real data' },
+  papers: { title: 'Papers', description: 'Docs you write together, with Query and your real data' },
   dashboards: { title: 'Dashboards', description: 'Data dashboards built through conversation' },
   apps: { title: 'Apps', description: 'Live data stories built through conversation' },
 } as const;

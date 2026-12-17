@@ -29,7 +29,7 @@ function describe(v: Version): string {
   switch (v.author_kind) {
     case 'baseline': return 'Created';
     case 'auto': return 'Autosaved';
-    case 'agent': return 'After query’s edits';
+    case 'agent': return 'After Query’s edits';
     case 'restore': return 'Restored';
     default: return 'Saved';
   }
@@ -115,7 +115,7 @@ export function PaperVersionHistory({ paperId, open, onOpenChange }: { paperId: 
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-3xl">
         <SheetHeader className="border-b p-4">
           <SheetTitle className="flex items-center gap-2"><History className="h-4 w-4" /> Version history</SheetTitle>
-          <SheetDescription>Autosaved every 10 minutes of editing, after query’s edits, and whenever you save one.</SheetDescription>
+          <SheetDescription>Autosaved every 10 minutes of editing, after Query’s edits, and whenever you save one.</SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 flex-1">
           <div className="w-64 shrink-0 overflow-y-auto border-r p-2">

@@ -39,7 +39,7 @@ describe('executeSaveChatAsPaper', () => {
     h.create.mockResolvedValue({ ...made, snapshotOnly: [], warnings: [], draftRunId: 'run-9' });
     const r = await executeSaveChatAsPaper({ focus: 'churn' }, ctx);
     expect(h.create.mock.calls[0][0]).toMatchObject({ draft: { focus: 'churn' } });
-    expect(r).toMatchObject({ drafting: expect.stringContaining('query is writing') });
+    expect(r).toMatchObject({ drafting: expect.stringContaining('Query is writing') });
     await executeSaveChatAsPaper({ focus: '  ' }, ctx);
     expect(h.create.mock.calls[1][0].draft).toEqual({});
   });

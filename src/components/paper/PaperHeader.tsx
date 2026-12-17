@@ -101,13 +101,13 @@ export function PaperHeader(props: Props) {
         <SyncStatus status={status} pending={pending} canEdit={paper.can_edit} titleFailed={props.titleFailed} onRetryTitle={props.onRetryTitle} />
         {agentBusy && (
           <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/10 px-2 py-0.5 text-xs text-violet-700 dark:text-violet-300">
-            <Sparkles className="h-3 w-3 animate-pulse" /> query is writing
+            <Sparkles className="h-3 w-3 animate-pulse" /> Query is writing
           </span>
         )}
         <PaperPresence people={people} />
         <div className="flex items-center gap-1">
           {paper.can_run && (
-            <Button size="sm" variant="ghost" onClick={props.onReview} disabled={agentBusy} title="query reads the paper, checks the numbers and leaves comments">
+            <Button size="sm" variant="ghost" onClick={props.onReview} disabled={agentBusy} title="Query reads the paper, checks the numbers and leaves comments">
               <Sparkles className="h-4 w-4 text-violet-600 dark:text-violet-300" /> <span className="hidden sm:inline">Review</span>
             </Button>
           )}
@@ -118,8 +118,8 @@ export function PaperHeader(props: Props) {
             </Button>
           )}
           {paper.can_run && (
-            <Button size="sm" variant={panel === 'chat' ? 'secondary' : 'ghost'} onClick={() => props.onPanel(panel === 'chat' ? null : 'chat')} aria-pressed={panel === 'chat'} title="Ask query">
-              <Sparkles className="h-4 w-4" /> <span className="hidden lg:inline">Ask query</span>
+            <Button size="sm" variant={panel === 'chat' ? 'secondary' : 'ghost'} onClick={() => props.onPanel(panel === 'chat' ? null : 'chat')} aria-pressed={panel === 'chat'} title="Ask Query">
+              <Sparkles className="h-4 w-4" /> <span className="hidden lg:inline">Ask Query</span>
             </Button>
           )}
           {!paper.can_comment && !paper.can_edit ? null : (

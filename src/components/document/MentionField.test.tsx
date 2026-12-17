@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { activeMention, insertMention, MentionField, unlinkedMentions, type MentionTarget } from './MentionField';
+import { ASSISTANT_NAME } from '@/lib/paper/assistant';
 
 describe('activeMention', () => {
   it('finds the @ token the caret ends', () => {
@@ -156,12 +157,14 @@ describe('MentionField', () => {
     expect(onStored).toHaveBeenLastCalledWith('@[Jane](j@acme.com) @[Jane](j@acme.com)');
   });
 
-  it('offers the assistant first on a paper', async () => {
+  it('offers the assistant first on a paper, whatever the case typed', async () => {
     stubPeople();
-    render(<Box target={{ paperId: 'p1' }} assistant="query" />);
+    render(<Box target={{ paperId: 'p1' }} assistant={ASSISTANT_NAME} />);
     type('@q');
     const options = await screen.findAllByRole('option');
-    expect(options[0].textContent).toContain('@query');
+    expect(options[0].textContent).toContain(`@${ASSISTANT_NAME}`);
+    type('@Qu');
+    expect((await screen.findAllByRole('option'))[0].textContent).toContain(`@${ASSISTANT_NAME}`);
   });
 
   it('shows the names of a stored comment being edited, and follows a value cleared from outside', async () => {
